@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accès refusé (403){% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="card border-danger">
+                <div class="card-body">
+                    <h1 class="display-1 text-danger">403</h1>
+                    <h2 class="mb-4">Accès refusé</h2>
+                    <p class="lead">
+                        Vous n'avez pas les permissions nécessaires pour accéder à cette ressource.
+                    </p>
+                    <p class="text-muted">
+                        Si vous pensez qu'il s'agit d'une erreur, veuillez contacter l'administrateur.
+                    </p>
+                    <hr>
+                    <div class="mt-4">
+                        <a href="{{ path('app_book_index') }}" class="btn btn-primary btn-lg">
+                            Retour à l'accueil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

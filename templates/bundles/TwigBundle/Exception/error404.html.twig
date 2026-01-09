@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page non trouvée (404){% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="card border-info">
+                <div class="card-body">
+                    <h1 class="display-1 text-info">404</h1>
+                    <h2 class="mb-4">Page non trouvée</h2>
+                    <p class="lead">
+                        La page que vous recherchez n'existe pas ou a été déplacée.
+                    </p>
+                    <p class="text-muted">
+                        Vérifiez l'URL ou utilisez la navigation pour trouver ce que vous cherchez.
+                    </p>
+                    <hr>
+                    <div class="mt-4">
+                        <a href="{{ path('app_book_index') }}" class="btn btn-primary btn-lg me-2">
+                            Voir les livres
+                        </a>
+                        <a href="{{ path('app_author_index') }}" class="btn btn-outline-secondary btn-lg">
+                            Voir les auteurs
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

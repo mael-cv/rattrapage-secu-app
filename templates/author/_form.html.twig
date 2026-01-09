@@ -1,0 +1,32 @@
+{{ form_start(form, {'attr': {'novalidate': 'novalidate', 'class': 'needs-validation'}}) }}
+    {{ form_errors(form) }}
+    
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            {{ form_row(form.firstName) }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form_row(form.lastName) }}
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            {{ form_row(form.birthDate) }}
+        </div>
+        <div class="col-md-6 mb-3">
+            {{ form_row(form.country) }}
+        </div>
+    </div>
+    
+    <div class="mb-3">
+        <fieldset class="border p-3">
+            <legend class="w-auto px-2">Livres</legend>
+            {{ form_widget(form.books) }}
+        </fieldset>
+    </div>
+    
+    <div class="d-grid gap-2">
+        <button class="btn btn-primary btn-lg" type="submit">{{ button_label|default('Enregistrer') }}</button>
+    </div>
+{{ form_end(form) }}

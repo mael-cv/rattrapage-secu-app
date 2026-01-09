@@ -1,0 +1,36 @@
+# see https://symfony.com/doc/current/reference/configuration/framework.html
+framework:
+    secret: '%env(APP_SECRET)%'
+    csrf_protection: true
+
+    # Session configuration
+    session:
+        handler_id: null
+        cookie_secure: auto
+        cookie_samesite: lax
+        cookie_httponly: true
+        # Durée maximale de session: 72 heures (259200 secondes)
+        gc_maxlifetime: 259200
+        cookie_lifetime: 259200
+
+    # Rate Limiter pour protection contre brute-force
+    rate_limiter:
+        # Limite les tentatives de connexion
+        login_limiter:
+            policy: 'sliding_window'
+            limit: 5
+            interval: '15 minutes'
+        # Limite les tentatives d'inscription
+        registration_limiter:
+            policy: 'sliding_window'
+            limit: 3
+            interval: '1 hour'
+
+    #esi: true
+    #fragments: true
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - Municipal Library{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">Connexion</h2>
+                </div>
+                <div class="card-body">
+                    {% if rate_limit_exceeded is defined and rate_limit_exceeded %}
+                        <div class="alert alert-danger">
+                            <strong>⚠️ Trop de tentatives de connexion.</strong><br>
+                            Veuillez réessayer dans {{ (retry_after / 60)|round(0, 'ceil') }} minute(s).
+                        </div>
+                    {% endif %}
+
+                    {% if error %}
+                        <div class="alert alert-danger">
+                            {{ error.messageKey|trans(error.messageData, 'security') }}
+                        </div>
+                    {% endif %}
+
+                    {% for message in app.flashes('success') %}
+                        <div class="alert alert-success">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+
+                    <form method="post" {% if rate_limit_exceeded is defined and rate_limit_exceeded %}class="opacity-50" style="pointer-events: none;"{% endif %}>
+                        <div class="mb-3">
+                            <label for="inputEmail" class="form-label">Email</label>
+                            <input type="email" value="{{ last_username }}" name="_username" id="inputEmail" class="form-control" autocomplete="email" required autofocus>
+                        </div>
+                        <div class="mb-3">
+                            <label for="inputPassword" class="form-label">Mot de passe</label>
+                            <input type="password" name="_password" id="inputPassword" class="form-control" autocomplete="current-password" required>
+                        </div>
+
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" name="_remember_me" id="rememberMe" class="form-check-input">
+                            <label class="form-check-label" for="rememberMe">Se souvenir de moi</label>
+                        </div>
+
+                        <button class="btn btn-primary w-100" type="submit" {% if rate_limit_exceeded is defined and rate_limit_exceeded %}disabled{% endif %}>
+                            Se connecter
+                        </button>
+                    </form>
+
+                    <hr>
+                    <p class="text-center mb-0">
+                        Pas encore de compte ? 
+                        <a href="{{ path('app_register') }}">Créer un compte</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

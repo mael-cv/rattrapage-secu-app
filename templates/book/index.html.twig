@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des livres{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>📚 Liste des livres</h1>
+        {% if is_granted('ROLE_USER') %}
+            <a href="{{ path('app_book_new') }}" class="btn btn-success">
+                + Ajouter un livre
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ISBN</th>
+                    <th>Titre</th>
+                    <th>Année</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for book in books %}
+                <tr>
+                    <td><code>{{ book.isbn }}</code></td>
+                    <td>{{ book.title }}</td>
+                    <td>{{ book.publicationYear }}</td>
+                    <td>
+                        <a href="{{ path('app_book_show', {'id': book.id}) }}" class="btn btn-sm btn-info">
+                            Voir
+                        </a>
+                        {% if is_granted('ROLE_USER') %}
+                            <a href="{{ path('app_book_edit', {'id': book.id}) }}" class="btn btn-sm btn-warning">
+                                Modifier
+                            </a>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted">Aucun livre trouvé</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

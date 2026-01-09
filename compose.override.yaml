@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+###> doctrine/doctrine-bundle ###
+  # Configuration de développement pour la base de données MySQL
+  # Les ports sont déjà exposés dans compose.yaml
+###< doctrine/doctrine-bundle ###
+
+###> symfony/mailer ###
+  mailer:
+    image: axllent/mailpit
+    ports:
+      - "1025"
+      - "8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+###< symfony/mailer ###

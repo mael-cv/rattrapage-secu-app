@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Méthode non autorisée (405){% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <div class="card border-warning">
+                <div class="card-body">
+                    <h1 class="display-1 text-warning">405</h1>
+                    <h2 class="mb-4">Méthode HTTP non autorisée</h2>
+                    <p class="lead">
+                        La méthode HTTP utilisée n'est pas autorisée pour cette ressource.
+                    </p>
+                    <p class="text-muted">
+                        Veuillez utiliser une méthode appropriée (GET, POST, etc.) pour accéder à cette page.
+                    </p>
+                    <hr>
+                    <div class="mt-4">
+                        <a href="{{ path('app_book_index') }}" class="btn btn-primary btn-lg">
+                            Retour à l'accueil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
